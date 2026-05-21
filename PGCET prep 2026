@@ -1,0 +1,53 @@
+*Topic: Operating Systems / Process Management
+Concurrent processes are processes whose execution windows overlap — meaning one process starts before another has finished.
+Even on a single-core processor, an operating system achieves concurrency through context switching (rapidly switching the CPU's execution between different processes so they all make progress).
+Executing processes at the exact same physical instant is called parallelism, which requires a multi-core or multi-processor system.
+Concurrency is about overlapping timeframes, regardless of how many processors are doing the work.
+
+*Topic: Operating Systems / Real-Time Systems
+A real-time system operates under strict timing constraints. It must process inputs and respond within a guaranteed, often very short, timeframe. Failing to meet this deadline is considered a system failure.
+Aircraft control systems are "hard" real-time systems. A delayed response to an environmental sensor or pilot input could lead to a catastrophic crash.
+Railway and Hotel reservation systems are Online Transaction Processing (OLTP) systems. While fast, a delay of a few seconds is acceptable and does not cause a system failure.
+Payroll systems are batch processing systems. They are typically run in the background on a weekly or monthly basis with no strict, immediate time constraints.
+
+*Topic: Operating Systems / Memory Management
+A dirty bit (sometimes called a modified bit) is a hardware flag associated with a specific block of memory, such as a page in virtual memory or a line in a cache.
+When a processor reads a page into memory, the dirty bit is initially set to 0. If the processor writes new data to that page, the dirty bit is changed to 1, indicating the page is "dirty" (modified).
+When the operating system needs to evict this page from memory to make room for new data, it checks the dirty bit:
+  ~ If 1 (Dirty): The system must write the modified page back to the disk (or main memory) to save the changes before evicting it.
+  ~ If 0 (Clean): The system can simply discard the page because an exact, unmodified copy already exists on the disk, saving valuable processing time and disk I/O operations.
+
+*Topic: Operating Systems / Memory Management
+First-fit, best-fit, and worst-fit are dynamic storage-allocation algorithms. When a process needs to be loaded into main memory, these algorithms determine which free block of memory (often called a "hole") to assign to the process.
+Because they assign a single, unbroken block of memory space to hold the entire process, they are specifically used for contiguous memory allocation.
+Linked and indexed allocations are typically file allocation methods used by the file system for secondary storage, rather than for allocating main memory to processes
+
+*Topic: Operating Systems / Types of Operating Systems
+MS-DOS (Microsoft Disk Operating System) was designed as a single-user, single-tasking operating system. In a single-tasking environment, only one program can be loaded into memory and executed at a time. The program takes full control of the computer's resources (CPU, memory, etc.) until it finishes execution.
+Multiprogramming, on the other hand, requires an operating system capable of loading multiple programs into memory simultaneously and switching the CPU between them to maximize resource utilization, which MS-DOS inherently lacks the architecture to do.
+
+*Topic: Operating Systems / CPU Scheduling
+First-Come-First-Served (FCFS) is a non-preemptive scheduling algorithm. Once the CPU is allocated to a process, that process keeps the CPU until it finishes execution (or voluntarily blocks for an I/O operation).
+In pre-emptive policies like Round Robin, Time Sharing, or general Pre-emptive scheduling, the operating system forcibly interrupts a running process before it is finished to allocate the CPU to another process, which requires a context switch.
+While a technical context switch does occur in FCFS when one process completely finishes and the next one begins, FCFS is the only policy listed where the OS does not perform context switches to actively alternate between multiple running processes.
+
+*Topic: Operating Systems / Memory Management
+Belady's Anomaly is a counter-intuitive phenomenon in some page replacement algorithms where increasing the number of physical memory page frames allocated to a process actually increases the number of page faults (instead of decreasing them, as one would expect).
+First-In-First-Out (FIFO) is famously susceptible to Belady's Anomaly because it blindly replaces the oldest page in memory, regardless of how often or how recently that page was accessed.
+Optimal replacement and Least Recently Used (LRU) replacement belong to a class of algorithms known as stack algorithms. A mathematical property of stack algorithms guarantees that the set of pages in memory with n frames is always a subset of the pages in memory with n+1 frames. Because of this property, stack algorithms never suffer from Belady's Anomaly.
+
+*Topic: Operating Systems / CPU Scheduling
+In operating systems, "aging" is a technique used to resolve "starvation" (a scenario where low-priority processes are indefinitely prevented from executing because higher-priority processes continually arrive).
+Aging works by gradually increasing the priority of a process the longer it waits in the ready queue. As time passes, the waiting process's priority eventually becomes high enough to outrank incoming jobs, ensuring it gets CPU time and terminates within a finite amount of time.
+
+*Topic:Operating Systems / Memory Management
+Memory protection ensures that one process cannot access or corrupt the memory space allocated to another process or the operating system itself.
+Because this is a critical security and stability function, it cannot be trusted to the user, the compiler, or the user program (which could be malicious or contain bugs). Instead, it must be enforced at the hardware level.
+The processor, typically using a hardware component called the Memory Management Unit (MMU), physically checks every memory request against base and limit registers to ensure the process is only accessing its authorized memory addresses.
+
+Topic: Operating Systems / Process Management & Interrupts
+When an interrupt occurs, the operating system pauses the currently executing process to handle the event. What happens next depends entirely on the nature of the interrupt and the OS's scheduling algorithm:
+  ~ The OS doesn't always resume the interrupted process (a higher priority process might have become ready), nor does it always change its state (a minor background interrupt might be handled and the current process immediately resumed).
+  ~ if the interrupt is a software interrupt (trap) requesting I/O, or a page fault, the OS will change the interrupted process's state from "running" to "blocked" (or "waiting") and schedule a new process to use the CPU while the I/O or memory fetch completes.
+
+
